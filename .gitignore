@@ -7,3 +7,15 @@
 *.sqlite3
 *.db-shm
 *.db-wal
+
+# 환경번수 파일
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.DS_Store
