@@ -6,11 +6,9 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 from uuid import uuid4
 from flask import Flask, make_response, render_template, request
-from flask.cli import load_dotenv
 
 app = Flask(__name__)
-load_dotenv()
-app.secret_key = os.environ.get("FLASK_SECRET_KEY")
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-secret-change-me")
 
 REDIS_URL = os.environ.get("UPSTASH_REDIS_REST_URL", "").rstrip("/")
 REDIS_TOKEN = os.environ.get("UPSTASH_REDIS_REST_TOKEN", "")
